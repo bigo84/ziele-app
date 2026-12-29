@@ -2,14 +2,23 @@
  * Service Worker: macht die App offline startbar und zeigt Mitteilungen.
  * Version und Dateiliste setzt der Build ein (siehe vite.config.ts).
  */
-const VERSION = "545bf51e39c3";
-const DATEIEN = ["./","./assets/index-CRft8lC6.js","./assets/index-D4MRG9Sz.css","./assets/red-hat-display-latin-wght-normal-7omAvEil.woff2","./assets/red-hat-text-latin-wght-normal-BZZwJ5Oq.woff2","./icons/apple-touch-icon.png","./icons/icon-192.png","./icons/icon-512.png","./icons/icon.svg","./icons/maskable-512.png","./manifest.webmanifest"];
+const VERSION = "e70b4f4f0702";
+const DATEIEN = ["./","./assets/index-Be8bnSY6.js","./assets/index-D4MRG9Sz.css","./assets/red-hat-display-latin-wght-normal-7omAvEil.woff2","./assets/red-hat-text-latin-wght-normal-BZZwJ5Oq.woff2","./icons/apple-touch-icon.png","./icons/icon-192.png","./icons/icon-512.png","./icons/icon.svg","./icons/maskable-512.png","./manifest.webmanifest"];
 const SPEICHER = `ziele-app-${VERSION}`;
 
-self.addEventListener('install', (e) => {
-  // Entweder liegt alles bereit oder die neue Version wird gar nicht erst aktiv.
-  e.waitUntil(caches.open(SPEICHER).then((c) => c.addAll(DATEIEN.map((d) => new Request(d, { cache: 'reload' })))));
-});
+/** Entweder liegt alles bereit oder die neue Version wird gar nicht erst aktiv. Beim nächsten Öffnen kommt dann ein neuer Versuch. */
+async function bereite() {
+  const c = await caches.open(SPEICHER);
+  await c.addAll(DATEIEN.map((d) => new Request(d, { cache: 'reload' })));
+  // GitHub Pages verteilt neue Dateien bis zu zehn Minuten lang versetzt. Eine noch alte Startseite würde
+  // nach Dateien fragen, die es nicht mehr gibt, und der Bildschirm bliebe leer.
+  const seite = await c.match('./');
+  if ((await seite.text()).includes(VERSION)) return;
+  await caches.delete(SPEICHER);
+  throw new Error('Die Startseite gehört noch zur alten Version.');
+}
+
+self.addEventListener('install', (e) => e.waitUntil(bereite()));
 
 self.addEventListener('activate', (e) => {
   e.waitUntil(

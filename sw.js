@@ -2,8 +2,8 @@
  * Service Worker: macht die App offline startbar und zeigt Mitteilungen.
  * Version und Dateiliste setzt der Build ein (siehe vite.config.ts).
  */
-const VERSION = "e70b4f4f0702";
-const DATEIEN = ["./","./assets/index-Be8bnSY6.js","./assets/index-D4MRG9Sz.css","./assets/red-hat-display-latin-wght-normal-7omAvEil.woff2","./assets/red-hat-text-latin-wght-normal-BZZwJ5Oq.woff2","./icons/apple-touch-icon.png","./icons/icon-192.png","./icons/icon-512.png","./icons/icon.svg","./icons/maskable-512.png","./manifest.webmanifest"];
+const VERSION = "d3a2be5f02c1";
+const DATEIEN = ["./","./assets/index-BYkWyrsH.js","./assets/index-B5_mjHt9.css","./assets/red-hat-display-latin-wght-normal-7omAvEil.woff2","./assets/red-hat-text-latin-wght-normal-BZZwJ5Oq.woff2","./icons/apple-touch-icon.png","./icons/icon-192.png","./icons/icon-512.png","./icons/icon.svg","./icons/maskable-512.png","./manifest.webmanifest"];
 const SPEICHER = `ziele-app-${VERSION}`;
 
 /** Entweder liegt alles bereit oder die neue Version wird gar nicht erst aktiv. Beim nächsten Öffnen kommt dann ein neuer Versuch. */
